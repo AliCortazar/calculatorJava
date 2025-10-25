@@ -14,6 +14,9 @@ public class Calculator {
     }
 
     public double divide(double a, double b) {
+        if (b == 0) {
+            throw new ArithmeticException("Деление на ноль позволено только владельцу камней бесконечности!");
+        }
         return a / b;
     }
 }

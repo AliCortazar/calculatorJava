@@ -62,11 +62,20 @@ public class Main {
 
     private static double calculate(Calculator calculator, double a, String operator, double b) {
         switch (operator) {
-            case "+": return calculator.add(a, b);
-            case "-": return calculator.subtract(a, b);
-            case "*": return calculator.multiply(a, b);
-            case "/": return calculator.divide(a, b);
-            default: throw new IllegalArgumentException("Неизвестная операция: " + operator);
+            case "+":
+                return calculator.add(a, b);
+            case "-":
+                return calculator.subtract(a, b);
+            case "*":
+                return calculator.multiply(a, b);
+            case "/":
+                // Проверка деления на ноль
+                if (b == 0) {
+                    throw new ArithmeticException("Деление на ноль!");
+                }
+                return calculator.divide(a, b);
+            default:
+                throw new IllegalArgumentException("Неизвестная операция: " + operator);
         }
     }
 }
